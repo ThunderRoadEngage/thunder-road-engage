@@ -1,0 +1,36 @@
+---
+layout: default
+title: Accessibility
+nav: accessibility
+permalink: /accessibility/
+description: Thunder Street Ministry's commitment to an accessible website, and how to tell us about a problem.
+---
+{% include banner.html image="/assets/img/scenes/pines.jpg" title="Accessibility" lede="Everyone should be able to read our cases, find help and reach us, including people who use screen readers, keyboards, magnification or other assistive technology." %}
+<div class="page">
+  <div class="prose statement">
+    <h2>Our standard</h2>
+    <p>We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. This is the standard the U.S. Department of Justice adopted for public websites under the Americans with Disabilities Act.</p>
+
+    <h2>What we have done</h2>
+    <ul>
+      <li>Every page can be used with a keyboard alone, with a visible outline showing where you are and a "Skip to content" link at the top.</li>
+      <li>Text and controls meet WCAG contrast minimums against their backgrounds.</li>
+      <li>Pages work at up to 400% zoom and on small screens without scrolling sideways.</li>
+      <li>Photos have written descriptions. Photos that may be upsetting stay hidden until you choose to see them.</li>
+      <li>The contact form labels every field, says which fields are required, and explains any error next to the field it applies to.</li>
+      <li>Animation is turned off for anyone whose device is set to reduce motion.</li>
+    </ul>
+
+    <h2>Known limitations</h2>
+    <ul>
+      <li>Our research documents are PDFs. They are tagged for screen readers, but some evidence photos inside them may not have full descriptions yet. If you need a document in another format, write to us and we will provide it.</li>
+      <li>Some case material, such as older evidence photographs, comes from outside sources and may be of limited quality.</li>
+    </ul>
+
+    <h2>Tell us about a problem</h2>
+    <p>If something on this site is hard to use, or you need information in a different format, please tell us. We will do our best to fix it or get you what you need.</p>
+    <p>Email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> or use our <a href="mailto:{{ site.contact_email }}" data-contact-open aria-haspopup="dialog">contact form</a>.</p>
+
+    <p class="statement-date">This statement was last reviewed in {{ site.time | date: "%B %Y" }}.</p>
+  </div>
+</div>

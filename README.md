@@ -53,6 +53,17 @@ If a value contains `#` (like "Campsite #2"), wrap it in double quotes.
 
 `_cases/jaryd-atadero.md` is a complete real example.
 
+## Keeping the site accessible
+
+The site is built to WCAG 2.1 Level AA, the standard used for the ADA. When you add content:
+
+- **Photos:** every photo needs a `caption`, since the caption is what screen readers read aloud. Add `sensitive: true` to anything upsetting.
+- **Portraits:** set `photo_alt` on each case, for example "Jaryd Atadero at age 3, smiling, wearing a camouflage shirt".
+- **PDFs:** before exporting, add alt text to every image in the original document (in Google Docs: right-click the image, then Alt text) and give the file a title (File, Document details). Export as a tagged PDF.
+- **Links:** write link text that makes sense on its own ("NamUs case entry", not "click here").
+- **Headings:** in a case's written account, start sections with `## `. The site adjusts the level automatically.
+- **Statement:** the accessibility statement is at `accessibility.html`. Update its "Known limitations" if anything changes.
+
 ## Previewing on your own computer (optional)
 
 On Fedora: `sudo dnf install ruby ruby-devel gcc-c++ make`, then in this folder `bundle install` and `bundle exec jekyll serve`. Open http://localhost:4000/thunder-street-ministry/.

@@ -45,9 +45,9 @@ layout: default
       {% if page.location.detail %}<p>{{ page.location.detail }}</p>{% endif %}
       {% if page.location.lat %}
       <p class="loc-coords num">{{ page.location.lat }}° N, {{ page.location.lng | remove: '-' }}° W</p>
-      <a class="text-link" href="https://www.openstreetmap.org/?mlat={{ page.location.lat }}&amp;mlon={{ page.location.lng }}#map=13/{{ page.location.lat }}/{{ page.location.lng }}" target="_blank" rel="noopener">Open in map</a>
+      <a class="text-link" href="https://www.openstreetmap.org/?mlat={{ page.location.lat }}&amp;mlon={{ page.location.lng }}#map=13/{{ page.location.lat }}/{{ page.location.lng }}" target="_blank" rel="noopener">Open in map<span class="visually-hidden"> (opens in a new tab)</span></a>
       {% elsif page.location.map_search %}
-      <a class="text-link" href="https://www.openstreetmap.org/search?query={{ page.location.map_search | replace: ' ', '%20' | replace: ',', '%2C' }}" target="_blank" rel="noopener">Open in map</a>
+      <a class="text-link" href="https://www.openstreetmap.org/search?query={{ page.location.map_search | replace: ' ', '%20' | replace: ',', '%2C' }}" target="_blank" rel="noopener">Open in map<span class="visually-hidden"> (opens in a new tab)</span></a>
       {% endif %}
     </section>
 
@@ -56,7 +56,7 @@ layout: default
       <ul class="agency-list">
         {% for agency in page.agencies %}
         <li>
-          <p class="agency-name">{% if agency.url %}<a href="{{ agency.url }}" target="_blank" rel="noopener">{{ agency.name }}</a>{% else %}{{ agency.name }}{% endif %}</p>
+          <p class="agency-name">{% if agency.url %}<a href="{{ agency.url }}" target="_blank" rel="noopener">{{ agency.name }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% else %}{{ agency.name }}{% endif %}</p>
           {% if agency.role %}<p class="agency-role">{{ agency.role }}</p>{% endif %}
           {% if agency.phone %}<p class="num">{{ agency.phone }}</p>{% endif %}
         </li>
@@ -89,7 +89,7 @@ layout: default
       <div class="account">
         <h2 class="panel-title">Full account</h2>
         <div class="prose prose-long">
-{{ content }}
+{{ content | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}
         </div>
       </div>
       {% endif %}
@@ -117,7 +117,7 @@ layout: default
         <ul class="gallery">
           {% for photo in g.items %}
           <li class="gallery-item{% if photo.sensitive %} is-sensitive{% endif %}">
-            <button class="gallery-open" type="button" data-full="{{ photo.src | relative_url }}" data-caption="{{ photo.caption | escape }}">
+            <button class="gallery-open" type="button"{% if photo.sensitive %} tabindex="-1" aria-hidden="true"{% endif %} data-full="{{ photo.src | relative_url }}" data-caption="{{ photo.caption | escape }}">
               <img src="{{ photo.thumb | default: photo.src | relative_url }}" alt="{{ photo.caption | escape }}" loading="lazy" width="720" height="480">
             </button>
             {% if photo.sensitive %}
@@ -148,13 +148,13 @@ layout: default
             <span class="research-title">{{ doc.title }}</span>
             {% if doc.label %}<span class="research-label">{{ doc.label }}</span>{% endif %}
             {% if doc.description %}<span class="research-desc">{{ doc.description }}</span>{% endif %}
-            {% if doc.file %}<span class="research-meta">PDF document{% if doc.pages %}, {{ doc.pages }} pages{% endif %}. Opens in a new tab.</span>{% endif %}
+            {% if doc.file %}<span class="research-meta">PDF document{% if doc.pages %}, {{ doc.pages }} pages{% endif %}. Opens in a new tab.</span>{% else %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}
           </a>
         </li>
         {% endfor %}
       </ul>
       {% endif %}
-      {% if page.research_notes %}<div class="prose">{{ page.research_notes | markdownify }}</div>{% endif %}
+      {% if page.research_notes %}<div class="prose">{{ page.research_notes | markdownify | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}</div>{% endif %}
       {% if page.research.size == 0 and page.research_notes == nil %}<p class="empty">Research for this case will be posted here.</p>{% endif %}
     </section>
   </div>

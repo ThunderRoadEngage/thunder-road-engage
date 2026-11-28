@@ -7,7 +7,7 @@
 <div class="site site--{{ page.nav | default: 'page' }}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
-  <main id="main">
+  <main id="main" tabindex="-1">
 {{ content }}
   </main>
   {% unless page.no_footer %}{% include footer.html %}{% endunless %}

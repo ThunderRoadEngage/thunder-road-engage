@@ -9,7 +9,9 @@
     </button>
   </div>
 
-  <form class="contact-form" data-endpoint="{{ site.contact_form_endpoint }}" data-email="{{ site.contact_email }}"{% if site.contact_form_endpoint != "" %} action="{{ site.contact_form_endpoint }}" method="POST"{% endif %}>
+  <form class="contact-form" aria-describedby="contact-required-note" data-endpoint="{{ site.contact_form_endpoint }}" data-email="{{ site.contact_email }}"{% if site.contact_form_endpoint != "" %} action="{{ site.contact_form_endpoint }}" method="POST"{% endif %}>
+    <p class="required-note" id="contact-required-note">All fields are required except phone number.</p>
+
     <div class="field">
       <label for="contact-name">Name</label>
       <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>

@@ -10,5 +10,5 @@
     <a href="{{ '/resources/' | relative_url }}"{% if page.nav == 'resources' %} aria-current="page"{% endif %}>Resources</a>
   </nav>
   {% endunless %}
-  <a class="btn btn-primary header-help" href="mailto:{{ site.contact_email }}" data-contact-open>Contact us</a>
+  <a class="btn btn-primary header-help" href="mailto:{{ site.contact_email }}" data-contact-open aria-haspopup="dialog">Contact us</a>
 </header>

@@ -48,10 +48,16 @@
   });
 
   /* ---------- Sensitive photos: blurred until the viewer chooses ---------- */
+  function unhide(item) {
+    item.classList.remove("is-sensitive");
+    var open = item.querySelector(".gallery-open");
+    if (open) { open.removeAttribute("tabindex"); open.removeAttribute("aria-hidden"); }
+    return open;
+  }
   document.querySelectorAll(".group-reveal").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var group = btn.closest(".gallery-group");
-      group.querySelectorAll(".gallery-item.is-sensitive").forEach(function (item) { item.classList.remove("is-sensitive"); });
+      group.querySelectorAll(".gallery-item.is-sensitive").forEach(unhide);
       group.classList.remove("has-sensitive");
       var warning = btn.closest(".group-warning");
       if (warning) warning.hidden = true;
@@ -61,12 +67,21 @@
   });
   document.querySelectorAll(".sensitive-reveal").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var item = btn.closest(".gallery-item");
-      item.classList.remove("is-sensitive");
-      var open = item.querySelector(".gallery-open");
+      var open = unhide(btn.closest(".gallery-item"));
       if (open) open.focus();
     });
   });
+
+  /* ---------- Dialogs return focus to the control that opened them ---------- */
+  function returnFocusOnClose(dlg) {
+    var opener = null;
+    var show = dlg.showModal.bind(dlg);
+    dlg.showModal = function () { opener = dlg.returnTo || document.activeElement; dlg.returnTo = null; show(); };
+    dlg.addEventListener("close", function () {
+      if (opener && document.contains(opener) && typeof opener.focus === "function") opener.focus();
+    });
+  }
+  document.querySelectorAll("dialog").forEach(function (d) { if (typeof d.showModal === "function") returnFocusOnClose(d); });
 
   /* ---------- Photo lightbox ---------- */
   var dialog = document.querySelector(".lightbox");
@@ -95,7 +110,7 @@
     }
 
     items.forEach(function (btn) {
-      btn.addEventListener("click", function () { show(btn); dialog.showModal(); });
+      btn.addEventListener("click", function () { show(btn); dialog.returnTo = btn; dialog.showModal(); });
     });
     dialog.querySelectorAll("[data-step]").forEach(function (b) {
       b.addEventListener("click", function () { step(Number(b.dataset.step)); });
@@ -130,6 +145,8 @@
             if (on) shown++;
           });
           if (empty) empty.hidden = shown > 0;
+          var live = document.querySelector("[data-filter-status]");
+          if (live) live.textContent = shown === 1 ? "Showing 1 case." : "Showing " + shown + " cases.";
         };
         if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           document.startViewTransition(apply);
@@ -237,6 +254,7 @@
         if (!done.hidden) resetForm();
         var topic = opener.dataset.contactTopic;
         if (topic) { var box = document.getElementById(topic); if (box) box.checked = true; }
+        contact.returnTo = opener;
         contact.showModal();
         document.getElementById("contact-name").focus();
       });

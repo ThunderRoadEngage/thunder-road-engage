@@ -10,14 +10,14 @@ description: Anti-trafficking tip lines, training, recommended reading, and outr
 
   <nav class="resource-jump" aria-label="Resource categories">
     {% for group in site.data.resources %}
-    <a href="#{{ group.id }}">{{ group.title }} <span class="num">{{ group.links | size }}</span></a>
+    <a href="#{{ group.id | slugify }}">{{ group.title }} <span class="num">{{ group.links | size }}</span></a>
     {% endfor %}
   </nav>
 
   {% for group in site.data.resources %}
-  <section class="resource-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-h">
+  <section class="resource-group" id="{{ group.id | slugify }}" aria-labelledby="{{ group.id | slugify }}-h">
     <header class="resource-group-head">
-      <h2 id="{{ group.id }}-h">{{ group.title }}</h2>
+      <h2 id="{{ group.id | slugify }}-h">{{ group.title }}</h2>
       <p>{{ group.intro }}</p>
     </header>
     <ul class="resource-list">
@@ -29,13 +29,14 @@ description: Anti-trafficking tip lines, training, recommended reading, and outr
           {% if link.by %}<span class="resource-by">{{ link.by }}</span>{% endif %}
           <a class="phone-number num" href="tel:{{ link.phone | remove: '-' | remove: ' ' }}">{{ link.phone }}</a>
           <span class="resource-desc">{{ link.description }}</span>
-          <span class="resource-meta">{% if link.kind %}<span class="resource-kind">{{ link.kind }}</span>{% endif %}{% if link.url %}<a class="resource-host text-link" href="{{ link.url }}" target="_blank" rel="noopener">Report online</a>{% endif %}</span>
+          <span class="resource-meta">{% if link.kind %}<span class="resource-kind">{{ link.kind }}</span>{% endif %}{% if link.url %}<a class="resource-host text-link" href="{{ link.url }}" target="_blank" rel="noopener">Report online<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}</span>
         </div>
         {% else %}
         <a class="resource" href="{{ link.url }}" target="_blank" rel="noopener">
           <span class="resource-title">{{ link.title }}</span>
           {% if link.by %}<span class="resource-by">{{ link.by }}</span>{% endif %}
           <span class="resource-desc">{{ link.description }}</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
           <span class="resource-meta">{% if link.kind %}<span class="resource-kind">{{ link.kind }}</span>{% endif %}<span class="resource-host">{{ link.url | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first }}</span></span>
         </a>
         {% endif %}
