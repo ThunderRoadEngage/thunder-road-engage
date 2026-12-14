@@ -11,8 +11,8 @@ description: No-cost awareness and research for families of the missing and murd
 # If the repo is named YOUR-USERNAME.github.io, set baseurl to ""
 # If the repo has another name (e.g. thunder-road-engage), set baseurl to "/thunder-road-engage"
 # With a custom domain (e.g. thunderroadengage.org), set url to that domain and baseurl to ""
-url: "https://ThunderRoadEngage.github.io"
-baseurl: "/thunder-road-engage"
+url: "https://thunderroadengage.com"
+baseurl: ""
 
 # Where families write to ask for help (shown on Home, the header and the footer)
 contact_email: thunderroadengage@protonmail.com
