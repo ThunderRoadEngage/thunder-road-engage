@@ -1,17 +1,19 @@
-# Thunder Street Ministry website
+# Thunder Road Engage website
+
+A Thunder Street Ministry Outreach.
 
 A Jekyll site built for GitHub Pages. GitHub builds it for you on every commit — there is nothing to install.
 
 ## Put it online (about 10 minutes)
 
-1. Create a new repository on GitHub, e.g. `thunder-street-ministry`.
+1. Create a new repository on GitHub, e.g. `thunder-road-engage`.
 2. Upload everything in this folder (drag the files into the repo page, or use `git push`).
 3. In the repo, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
 4. Open `_config.yml` and set:
    - `url` to `https://YOUR-USERNAME.github.io`
-   - `baseurl` to `/thunder-street-ministry` (your repo name), or `""` if the repo is named `YOUR-USERNAME.github.io` or you use a custom domain
+   - `baseurl` to `/thunder-road-engage` (your repo name), or `""` if the repo is named `YOUR-USERNAME.github.io` or you use a custom domain
    - `contact_email` to the address families should write to
-5. Wait a minute, then visit `https://YOUR-USERNAME.github.io/thunder-street-ministry/`.
+5. Wait a minute, then visit `https://YOUR-USERNAME.github.io/thunder-road-engage/`.
 
 **Custom domain:** add it under Settings → Pages → Custom domain, set `url` to it and `baseurl` to `""`.
 
@@ -66,7 +68,7 @@ The site is built to WCAG 2.1 Level AA, the standard used for the ADA. When you 
 
 ## Previewing on your own computer (optional)
 
-On Fedora: `sudo dnf install ruby ruby-devel gcc-c++ make`, then in this folder `bundle install` and `bundle exec jekyll serve`. Open http://localhost:4000/thunder-street-ministry/.
+On Fedora: `sudo dnf install ruby ruby-devel gcc-c++ make`, then in this folder `bundle install` and `bundle exec jekyll serve`. Open http://localhost:4000/thunder-road-engage/.
 
 ## Why not WordPress
 

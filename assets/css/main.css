@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Thunder Street Ministry
+   Thunder Road Engage (a Thunder Street Ministry outreach)
    Layout concept: stark black-and-white night scenes under a charcoal
    veil, poster-weight condensed headlines, dark gold rules and frames,
    and one color you can press: cyan.
@@ -396,12 +396,12 @@ main:focus { outline: none; }
   min-height: 0;
 }
 
+.wordmark-block { grid-area: word; display: grid; gap: clamp(0.6rem, 1.6vh, 1.1rem); min-width: 0; }
 .wordmark {
-  grid-area: word;
   display: grid;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(4rem, min(12.5vw, 19vh), 12rem);
+  font-size: clamp(3.5rem, min(10.5vw, 17vh), 10.5rem);
   line-height: 0.82;
   text-transform: uppercase;
   letter-spacing: 0.005em;
@@ -427,17 +427,12 @@ main:focus { outline: none; }
   to   { background-position: 0% 0; }
 }
 .wordmark-sub {
-  display: block;
-  margin-top: 0.35em;
   font-family: var(--font-verse);
   font-weight: 400;
   font-style: italic;
-  font-size: 0.27em;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: clamp(1.25rem, 2.3vw, 2.25rem);
+  line-height: 1.15;
   color: var(--gold-hi);
-  -webkit-text-fill-color: var(--gold-hi);
 }
 
 .home-intro { grid-area: intro; display: grid; gap: 1.4rem; align-content: start; }
@@ -631,8 +626,8 @@ main:focus { outline: none; }
     align-content: end;
     row-gap: clamp(0.9rem, 2.4vh, 1.5rem);
   }
-  .wordmark { font-size: clamp(3rem, 17vw, 5.5rem); overflow-wrap: break-word; }
-  .wordmark-sub { font-size: 0.34em; }
+  .wordmark { font-size: clamp(2.75rem, 13vw, 4.5rem); overflow-wrap: break-word; }
+  .wordmark-sub { font-size: 1.1875rem; }
   .home-verse { font-size: 0.9375rem; }
   .featured-case { justify-self: stretch; grid-template-columns: 80px minmax(0, 1fr); gap: 1rem; padding-right: 1rem; }
   .featured-case img { width: 80px; }
@@ -1519,6 +1514,7 @@ main:focus { outline: none; }
 }
 .footer-brand { display: flex; gap: 0.9rem; align-items: start; }
 .footer-brand p { color: var(--mist); font-size: 0.9375rem; }
+.footer-subtitle { color: var(--gold-hi); font-family: var(--font-verse); font-style: italic; }
 .footer-brand strong {
   display: inline-block;
   margin-bottom: 0.3rem;
@@ -1696,7 +1692,7 @@ html:has(dialog[open]) { overflow: hidden; }
    ========================================================================== */
 @media (forced-colors: active) {
   .wm-line { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
-  .wordmark-sub { -webkit-text-fill-color: CanvasText; }
+  .wordmark-sub { color: CanvasText; }
   .btn, .case-filter button, .tab, .check { border: 1px solid ButtonText; }
   .tab[aria-selected="true"]::after, .site-nav a[aria-current="page"]::after { background: Highlight; }
   .scene::before, .scene::after { display: none; }
